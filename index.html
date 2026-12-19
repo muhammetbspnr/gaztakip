@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b1120">
+<title>GAZTAKİP | Doğalgaz Sayaç & Kademe Takip</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg-soft: #111827;
+    --surface: #162033;
+    --surface-2: #1e293b;
+    --border: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(56, 189, 248, 0.35);
+    --text: #f8fafc;
+    --text-soft: #cbd5e1;
+    --muted: #94a3b8;
+    --primary: #0ea5e9;
+    --primary-glow: rgba(14, 165, 233, 0.22);
+    --accent: #f59e0b;
+    --accent-soft: rgba(245, 158, 11, 0.15);
+    --emerald: #10b981;
+    --emerald-soft: rgba(16, 185, 129, 0.16);
+    --rose: #f43f5e;
+    --rose-soft: rgba(244, 63, 94, 0.16);
+    --radius: 16px;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at top right, #13233f 0%, var(--bg) 52%);
+    color: var(--text);
+    padding-bottom: 92px;
+    line-height: 1.45;
+  }
+
+  header {
+    background: rgba(11, 17, 32, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-row {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
+  }
+
+  .brand-title {
+    font-weight: 800;
+    font-size: 1.12rem;
+    letter-spacing: 0.5px;
+    display: block;
+    line-height: 1.1;
+  }
+
+  .brand-sub {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .home-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 12px;
+    max-width: 56%;
+  }
+
+  .home-pill select {
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.84rem;
+    outline: none;
+    padding: 0;
+    width: 100%;
+  }
+
+  .home-pill select option {
+    background: var(--bg-soft);
+    color: var(--text);
+  }
+
+  .city-tag {
+    font-size: 0.68rem;
+    background: var(--primary-glow);
+    color: #7dd3fc;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 14px;
+  }
+
+  .hero-card {
+    background: linear-gradient(145deg, #17253d 0%, #0f192b 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card::after {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 130px;
+    height: 130px;
+    background: radial-gradient(circle, rgba(14,165,233,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .metric-tile {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .metric-tile.accent-tile {
+    border-color: rgba(245, 158, 11, 0.35);
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.12), rgba(15, 23, 42, 0.7));
+  }
+
+  .m-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .m-val {
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.3px;
+  }
+
+  .m-sub {
+    font-size: 0.71rem;
+    color: var(--text-soft);
+    margin-top: 3px;
+    display: block;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+
+  .card-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+  .form-group { margin-bottom: 11px; }
+
+  label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-soft);
+    margin-bottom: 5px;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 11px 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    color: var(--text);
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+  }
+
+  input::placeholder { color: #64748b; }
+
+  .btn {
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.08s, filter 0.15s;
+  }
+
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #0ea5e9);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+  }
+  .btn-emerald { background: var(--emerald); color: #052e16; }
+  .btn-danger { background: var(--rose-soft); color: #fda4af; border: 1px solid rgba(244,63,94,0.35); }
+  .btn-ghost {
+    background: var(--surface-2);
+    color: var(--text-soft);
+    border: 1px solid var(--border);
+  }
+  .btn-sm { padding: 8px 12px; font-size: 0.78rem; width: auto; border-radius: 10px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .badge-t1 { background: var(--emerald-soft); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+  .badge-t2 { background: var(--accent-soft); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+  .badge-t3 { background: var(--rose-soft); color: #fb7185; border: 1px solid rgba(244,63,94,0.3); }
+  .badge-info { background: var(--primary-glow); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.28); }
+
+  .progress-track {
+    height: 10px;
+    background: var(--bg-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--border);
+  }
+  .seg-1 { background: var(--emerald); height: 100%; transition: width 0.3s; }
+  .seg-2 { background: var(--accent); height: 100%; transition: width 0.3s; }
+  .seg-3 { background: var(--rose); height: 100%; transition: width 0.3s; }
+
+  .tier-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    margin-top: 10px;
+  }
+  .tier-table th, .tier-table td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  .tier-table th {
+    color: var(--muted);
+    font-size: 0.71rem;
+    font-weight: 600;
+  }
+  .tier-table td.num, .tier-table th.num { text-align: right; }
+
+  .tier-editor-row {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .tier-editor-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .inv-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 14px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .inv-row:active {
+    background: var(--surface-2);
+    border-color: var(--primary);
+  }
+  .inv-month-year {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .inv-arrow {
+    font-size: 0.8rem;
+    color: #7dd3fc;
+    font-weight: 600;
+  }
+
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 6px env(safe-area-inset-bottom, 10px) 6px;
+    z-index: 60;
+  }
+
+  .nav-btn {
+    flex: 1;
+    border: none;
+    background: none;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 5px 4px;
+    cursor: pointer;
+    border-radius: 10px;
+  }
+
+  .nav-btn.active {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.1);
+  }
+
+  .nav-btn svg { width: 21px; height: 21px; }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.75);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-sheet {
+    background: var(--surface);
+    border-top: 1px solid var(--border-strong);
+    width: 100%;
+    max-width: 640px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 22px 22px 0 0;
+    padding: 20px 16px 30px 16px;
+  }
+
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .close-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--text);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .onboarding {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top, #172a4a, var(--bg));
+    z-index: 200;
+    overflow-y: auto;
+    padding: 24px 16px;
+    display: none;
+  }
+  .onboarding.open { display: block; }
+
+  .onboarding-box {
+    max-width: 480px;
+    margin: 14px auto;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    padding: 22px 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .pill-group { display: flex; gap: 6px; }
+  .pill-btn {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pill-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    border: 1px solid var(--border-strong);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    z-index: 300;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    display: none;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<!-- İLK KURULUM -->
+<div id="onboardingScreen" class="onboarding">
+  <div class="onboarding-box">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 2c0 6-6 8-6 13a6 6 0 0 0 12 0c0-5-6-7-6-13z"/></svg>
+      </div>
+      <div>
+        <strong style="font-size:1.15rem;display:block;">GAZTAKİP Kurulum</strong>
+        <span style="font-size:0.75rem;color:var(--muted);">Kademe Limitleri & Fiyatları Tam Sizde</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Kullanıcı Adınız *</label>
+      <input type="text" id="obUserName" placeholder="Örn: Muhammet Başpınar">
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label>Mülk / Ev Adı *</label>
+        <input type="text" id="obHomeName" value="Evim" placeholder="Örn: Merkez Ev">
+      </div>
+      <div class="form-group">
+        <label>Bulunduğunuz İl (81 İl) *</label>
+        <select id="obCity"></select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Dağıtım / Satış Firması (İsteğe Bağlı)</label>
+      <input type="text" id="obProviderName" placeholder="Örn: Başkentgaz / İGDAŞ / Enerya">
+    </div>
+
+    <div style="background:var(--bg-soft);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:14px;">
+      <strong style="font-size:0.82rem;color:#7dd3fc;display:block;margin-bottom:8px;">Kademe Limitleri (m³/ay) & Fiyatları (TL/m³)</strong>
+      <div class="grid-2">
+        <div class="form-group" style="margin-bottom:8px;">
+          <label>1. Kademe Limiti (m³)</label>
+          <input type="number" step="0.1" id="obLimit1" placeholder="Örn: 180">
+        </div>
+        <div class="form-group" style="margin-bottom:8px;">
+          <label>1. Kademe Fiyatı (TL/m³)</label>
+          <input type="number" step="0.0001" id="obRate1" placeholder="Örn: 8.50">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>2. Kademe Limiti (m³)</label>
+          <input type="number" step="0.1" id="obLimit2" placeholder="Örn: 350 (boş = sınırsız)">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>2. Kademe Fiyatı (TL/m³)</label>
+          <input type="number" step="0.0001" id="obRate2" placeholder="Örn: 11.20">
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" onclick="completeOnboarding()">Kurulumu Tamamla</button>
+  </div>
+</div>
+
+<!-- ÜST BAR -->
+<header>
+  <div class="header-row">
+    <div class="brand-wrap">
+      <div class="brand-icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 2c0 6-6 8-6 13a6 6 0 0 0 12 0c0-5-6-7-6-13z"/></svg>
+      </div>
+      <div>
+        <span class="brand-title">GAZTAKİP</span>
+        <span class="brand-sub" id="currentMonthLabel">Aralık 2026</span>
+      </div>
+    </div>
+
+    <div class="home-pill">
+      <select id="activeHomeSelect" onchange="switchHome(this.value)"></select>
+      <span class="city-tag" id="headerCityBadge">Ankara</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- SEKME 1: SAYAÇ & ANLIK HESAPLAMA -->
+  <section id="tab-meter">
+
+    <div class="hero-card">
+      <div class="hero-top">
+        <div>
+          <span style="font-size:0.74rem;color:var(--muted);display:block;">Dönem Tüketim & Kademe Özeti</span>
+          <strong style="font-size:0.95rem;" id="heroHomeTitle">-</strong>
+        </div>
+        <span id="activeTierBadge" class="badge badge-t1">1. Kademe</span>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-tile">
+          <span class="m-label">Harcanan Doğalgaz</span>
+          <span class="m-val" id="sumUsedM3">0,00 m³</span>
+          <span class="m-sub" id="sumDaysInfo">0 günlük dönem</span>
+        </div>
+        <div class="metric-tile accent-tile">
+          <span class="m-label">Kademeli Tahmini Tutar</span>
+          <span class="m-val" style="color:#fbbf24;" id="sumEstCost">0,00 ₺</span>
+          <span class="m-sub" id="sumAvgUnit">Efektif: 0,00 ₺/m³</span>
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--text-soft);margin-bottom:5px;">
+          <span id="limitProgressLabel">1. Kademe Limiti: 0 / 0 m³</span>
+          <span id="limitPercentLabel" style="font-weight:700;color:#7dd3fc;">%0</span>
+        </div>
+        <div class="progress-track">
+          <div id="barT1" class="seg-1" style="width:0%"></div>
+          <div id="barT2" class="seg-2" style="width:0%"></div>
+          <div id="barT3" class="seg-3" style="width:0%"></div>
+        </div>
+      </div>
+
+      <table class="tier-table">
+        <thead>
+          <tr>
+            <th>Kademe Dilimi</th>
+            <th class="num">Tüketim</th>
+            <th class="num">Fiyat</th>
+            <th class="num">Tutar</th>
+          </tr>
+        </thead>
+        <tbody id="tierBreakdownBody"></tbody>
+      </table>
+
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="metric-tile" style="padding:10px;">
+          <span class="m-label">Günlük Ortalama</span>
+          <strong style="font-size:0.96rem;" id="sumDailyAvg">0,00 m³/gün</strong>
+          <span class="m-sub" id="sumRemainingT1">-</span>
+        </div>
+        <div class="metric-tile" style="padding:10px;">
+          <span class="m-label">30 Günlük Dönem Tahmini</span>
+          <strong style="font-size:0.96rem;" id="sumMonthForecast">0,00 m³</strong>
+          <span class="m-sub" id="sumMonthForecastCost">Tahmini: 0,00 ₺</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Sayaç Endeks Okuması</h3>
+        <span class="badge badge-info" id="meterAutoSourceTag">Manuel</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>İlk Endeks (m³)</label>
+          <input type="number" step="0.001" id="meterStartIdx" oninput="recalcMeter()">
+        </div>
+        <div class="form-group">
+          <label>İlk Okuma Tarihi (Son Fatura)</label>
+          <input type="date" id="meterStartDate" onchange="recalcMeter()">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Son / Güncel Endeks (m³)</label>
+          <input type="number" step="0.001" id="meterEndIdx" placeholder="Sayaç değeri" oninput="recalcMeter()">
+        </div>
+        <div class="form-group">
+          <label>Son Okuma Tarihi</label>
+          <input type="date" id="meterEndDate" onchange="recalcMeter()">
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary" onclick="saveMeterReading()">Okumayı Kaydet</button>
+        <button class="btn btn-ghost btn-sm" onclick="syncMeterFromLastInvoice()">Son Faturadan Çek</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Anlık Hesaplama Kontrolü</h3>
+        <span style="font-size:0.72rem;color:var(--muted);">Baz: <strong id="simBaseIdxLabel" style="color:var(--text);">0</strong> m³</span>
+      </div>
+      <div class="grid-2">
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Baz Endeks (Son Fatura)</label>
+          <input type="number" step="0.001" id="simStartIdx" oninput="calcSimulation()">
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>Test Endeksi (m³)</label>
+          <input type="number" step="0.001" id="simTestIdx" placeholder="Örn: 1520" oninput="calcSimulation()">
+        </div>
+      </div>
+      <div style="margin-top:10px;background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:11px 12px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <span class="m-label">Test Tüketimi</span>
+          <strong id="simUsedM3">0,00 m³</strong> <span id="simTierText" style="font-size:0.75rem;color:var(--muted);"></span>
+        </div>
+        <div style="text-align:right;">
+          <span class="m-label">Kademeli Tutar</span>
+          <strong style="font-size:1.08rem;color:#38bdf8;" id="simTotalCost">0,00 ₺</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKME 2: KADEME LİMİTLERİ & FİYATLARI -->
+  <section id="tab-tiers" class="hidden">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Kademe Limitleri & Fiyatları</h3>
+        <span class="badge badge-info" id="tierEditHomeName">-</span>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin:0 0 12px 0;">
+        1. kademe limitini, 2. kademe limitini ve her kademenin birim fiyatını kendi değerlerinize göre girip kaydedin.
+      </p>
+
+      <!-- 1. Kademe -->
+      <div class="tier-editor-row">
+        <div class="tier-editor-head">
+          <span style="color:#34d399;">● 1. Kademe</span>
+          <span style="font-size:0.72rem;color:var(--muted);">0 m³ - 1. Kademe Limiti</span>
+        </div>
+        <div class="grid-2">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>1. Kademe Limiti (m³) *</label>
+            <input type="number" step="0.1" id="cfgLimit1" placeholder="Örn: 180">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>1. Kademe Fiyatı (TL/m³) *</label>
+            <input type="number" step="0.0001" id="cfgRate1" placeholder="Örn: 8.50">
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Kademe -->
+      <div class="tier-editor-row">
+        <div class="tier-editor-head">
+          <span style="color:#fbbf24;">● 2. Kademe</span>
+          <span style="font-size:0.72rem;color:var(--muted);" id="cfgT2RangeLabel">1. limit üzeri</span>
+        </div>
+        <div class="grid-2">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>2. Kademe Limiti (m³)</label>
+            <input type="number" step="0.1" id="cfgLimit2" placeholder="Örn: 350 (boş = sınırsız)" oninput="updateT2Label()">
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>2. Kademe Fiyatı (TL/m³) *</label>
+            <input type="number" step="0.0001" id="cfgRate2" placeholder="Örn: 11.20">
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Kademe (2. kademe limiti girildiğinde taşan kısım için) -->
+      <div class="tier-editor-row">
+        <div class="tier-editor-head">
+          <span style="color:#fb7185;">● 3. Kademe (2. Limiti Aşan Tüketim)</span>
+          <span style="font-size:0.72rem;color:var(--muted);">Opsiyonel</span>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label>3. Kademe Fiyatı (TL/m³) - Boş veya 0 ise 2. kademe üst sınırı uygulanmaz</label>
+          <input type="number" step="0.0001" id="cfgRate3" placeholder="Örn: 14.50">
+        </div>
+      </div>
+
+      <button class="btn btn-primary" style="margin-top:6px;" onclick="saveCustomTiers()">Limitleri ve Fiyatları Kaydet</button>
+    </div>
+  </section>
+
+  <!-- SEKME 3: FATURALAR -->
+  <section id="tab-invoices" class="hidden">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Yeni Fatura Kaydı</h3>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Fatura Kesim Tarihi *</label>
+          <input type="date" id="invDate">
+        </div>
+        <div class="form-group">
+          <label>Tüketim (m³) *</label>
+          <input type="number" step="0.001" id="invConsumption" placeholder="Otomatik veya manuel" oninput="onInvConsumptionInput()">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>İlk Endeks (m³)</label>
+          <input type="number" step="0.001" id="invStartIdx" oninput="calcInvDiff()">
+        </div>
+        <div class="form-group">
+          <label>Son Endeks (m³)</label>
+          <input type="number" step="0.001" id="invEndIdx" oninput="calcInvDiff()">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Fatura Tutarı (Tüketim ₺) *</label>
+          <input type="number" step="0.01" id="invBaseAmount" placeholder="Örn: 1240.50">
+        </div>
+        <div class="form-group">
+          <label>Toplam Tutar (Ödenecek ₺) *</label>
+          <input type="number" step="0.01" id="invTotalAmount" placeholder="Güvence, borç, damga dahil">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Not / Ek Kalem Açıklaması (Güvence bedeli, eski borç, damga vergisi vb.)</label>
+        <input type="text" id="invNote" placeholder="Örn: Güvence bedeli + damga vergisi dahil">
+      </div>
+      <button class="btn btn-primary" onclick="addInvoice()">Faturayı Kaydet</button>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Fatura Geçmişi</h3>
+        <span class="badge badge-info" id="invoiceCountBadge">0 Kayıt</span>
+      </div>
+      <p style="font-size:0.75rem;color:var(--muted);margin:0 0 10px 0;">
+        Detayları görmek ve düzenlemek için ilgili Ay / Yıl kaydına dokunun.
+      </p>
+      <div id="invoiceListContainer"></div>
+    </div>
+  </section>
+
+  <!-- SEKME 4: PROFİL & ÇOKLU EV & GRAFİK -->
+  <section id="tab-profile" class="hidden">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Kullanıcı Bilgisi</h3>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <input type="text" id="profUserName" placeholder="Kullanıcı adı">
+        <button class="btn btn-primary btn-sm" onclick="updateUserName()">Güncelle</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Seçili Ev Genel Özeti</h3>
+        <span class="badge badge-t1" id="profHomeCityBadge">-</span>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="metric-tile">
+          <span class="m-label">Mülk / Ev Adı</span>
+          <strong style="font-size:0.95rem;" id="profHomeNameDisplay">-</strong>
+          <span class="m-sub" id="profProviderDisplay">-</span>
+        </div>
+        <div class="metric-tile">
+          <span class="m-label">Kademe Limitleri & Fiyatları</span>
+          <strong style="font-size:0.86rem;" id="profLimitsDisplay">-</strong>
+          <span class="m-sub" id="profRatesDisplay">-</span>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="metric-tile" style="padding:10px;">
+          <span class="m-label">Fatura Sayısı</span>
+          <strong style="font-size:1rem;" id="profTotalInvCount">0</strong>
+        </div>
+        <div class="metric-tile" style="padding:10px;">
+          <span class="m-label">Toplam m³</span>
+          <strong style="font-size:1rem;" id="profTotalM3">0 m³</strong>
+        </div>
+        <div class="metric-tile" style="padding:10px;">
+          <span class="m-label">Toplam Ödeme</span>
+          <strong style="font-size:1rem;color:#fbbf24;" id="profTotalPaid">0 ₺</strong>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:0.86rem;">Yıllara Göre Ev Grafiği</strong>
+          <div class="pill-group">
+            <button class="pill-btn active" id="chartModeM3" onclick="setChartMode('m3')">Tüketim (m³)</button>
+            <button class="pill-btn" id="chartModeTl" onclick="setChartMode('tl')">Tutar (₺)</button>
+          </div>
+        </div>
+        <div id="yearlyChartContainer" style="width:100%;overflow-x:auto;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Seçili Ev Bilgileri</h3>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Ev / Mülk Adı</label>
+          <input type="text" id="editHomeName">
+        </div>
+        <div class="form-group">
+          <label>İl (81 İl)</label>
+          <select id="editHomeCity"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Dağıtım / Satış Firması</label>
+        <input type="text" id="editHomeProvider" placeholder="Örn: Başkentgaz">
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary" onclick="saveActiveHomeInfo()">Ev Bilgilerini Kaydet</button>
+        <button class="btn btn-danger btn-sm" id="deleteHomeBtn" onclick="deleteActiveHome()">Evi Sil</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Evlerim (En Fazla 5 Ev)</h3>
+        <span class="badge badge-info" id="homeCountBadge">1 / 5</span>
+      </div>
+      <div id="homesListContainer" style="margin-bottom:12px;"></div>
+      <div id="addHomeBox" style="border-top:1px solid var(--border);padding-top:12px;">
+        <strong style="font-size:0.84rem;display:block;margin-bottom:8px;">+ Yeni Ev Ekle</strong>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>Yeni Ev Adı</label>
+            <input type="text" id="newHomeName" placeholder="Örn: Yazlık / Ofis">
+          </div>
+          <div class="form-group">
+            <label>İl Seçimi</label>
+            <select id="newHomeCity"></select>
+          </div>
+        </div>
+        <button class="btn btn-ghost" onclick="addNewHome()">Yeni Ev Ekle</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Veri Yedekleme & Sıfırlama</h3>
+      </div>
+      <div class="grid-2" style="margin-bottom:8px;">
+        <button class="btn btn-ghost" onclick="exportBackup()">JSON Yedek İndir</button>
+        <label class="btn btn-ghost" style="margin:0;cursor:pointer;">
+          JSON Yedek Yükle
+          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)">
+        </label>
+      </div>
+      <button class="btn btn-danger" onclick="resetAllData()">Tüm Verileri Sıfırla</button>
+    </div>
+  </section>
+</div>
+
+<!-- FATURA DETAY & DÜZENLEME MODALI -->
+<div id="invoiceModal" class="modal-backdrop" onclick="if(event.target===this) closeInvoiceModal()">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <strong style="font-size:1.05rem;" id="modalInvTitle">Fatura Detayı</strong>
+      <button class="close-circle" onclick="closeInvoiceModal()">×</button>
+    </div>
+
+    <div id="invDetailView">
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="metric-tile">
+          <span class="m-label">Fatura Kesim Tarihi</span>
+          <strong id="detDate">-</strong>
+        </div>
+        <div class="metric-tile">
+          <span class="m-label">Tüketim</span>
+          <strong id="detConsumption">-</strong>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="metric-tile">
+          <span class="m-label">İlk Endeks</span>
+          <strong id="detStartIdx">-</strong>
+        </div>
+        <div class="metric-tile">
+          <span class="m-label">Son Endeks</span>
+          <strong id="detEndIdx">-</strong>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="metric-tile">
+          <span class="m-label">Fatura Tutarı (Tüketim)</span>
+          <strong id="detBaseAmount">-</strong>
+        </div>
+        <div class="metric-tile accent-tile">
+          <span class="m-label">Toplam Tutar (Ödenen)</span>
+          <strong style="color:#fbbf24;" id="detTotalAmount">-</strong>
+        </div>
+      </div>
+      <div class="metric-tile" style="margin-bottom:12px;">
+        <span class="m-label">Ek Kalemler Farkı (Güvence, Eski Borç, Damga Vergisi vb.)</span>
+        <strong id="detExtraDiff">-</strong>
+        <span class="m-sub" id="detNote">-</span>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary" onclick="switchInvoiceToEdit()">Faturayı Düzenle</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteModalInvoice()">Sil</button>
+      </div>
+    </div>
+
+    <div id="invEditView" class="hidden">
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Fatura Kesim Tarihi *</label>
+          <input type="date" id="editInvDate">
+        </div>
+        <div class="form-group">
+          <label>Tüketim (m³) *</label>
+          <input type="number" step="0.001" id="editInvConsumption">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>İlk Endeks (m³)</label>
+          <input type="number" step="0.001" id="editInvStartIdx" oninput="calcEditInvDiff()">
+        </div>
+        <div class="form-group">
+          <label>Son Endeks (m³)</label>
+          <input type="number" step="0.001" id="editInvEndIdx" oninput="calcEditInvDiff()">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label>Fatura Tutarı (Tüketim ₺) *</label>
+          <input type="number" step="0.01" id="editInvBaseAmount">
+        </div>
+        <div class="form-group">
+          <label>Toplam Tutar (Ödenecek ₺) *</label>
+          <input type="number" step="0.01" id="editInvTotalAmount">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Not / Ek Kalem Açıklaması</label>
+        <input type="text" id="editInvNote">
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-emerald" onclick="saveEditedInvoice()">Değişiklikleri Kaydet</button>
+        <button class="btn btn-ghost btn-sm" onclick="cancelInvoiceEdit()">İptal</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ALT MENÜ -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-meter" onclick="switchTab('meter')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+    <span>Sayaç</span>
+  </button>
+  <button class="nav-btn" id="nav-tiers" onclick="switchTab('tiers')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+    <span>Kademeler</span>
+  </button>
+  <button class="nav-btn" id="nav-invoices" onclick="switchTab('invoices')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <span>Faturalar</span>
+  </button>
+  <button class="nav-btn" id="nav-profile" onclick="switchTab('profile')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>Profil & Ev</span>
+  </button>
+</nav>
+
+<script>
+const STORAGE_KEY = 'gaztakip_manual_v3';
+
+const CITIES_81 = [
+  "Adana","Adıyaman","Afyonkarahisar","Ağrı","Aksaray","Amasya","Ankara","Antalya","Ardahan","Artvin",
+  "Aydın","Balıkesir","Bartın","Batman","Bayburt","Bilecik","Bingöl","Bitlis","Bolu","Burdur",
+  "Bursa","Çanakkale","Çankırı","Çorum","Denizli","Diyarbakır","Düzce","Edirne","Elazığ","Erzincan",
+  "Erzurum","Eskişehir","Gaziantep","Giresun","Gümüşhane","Hakkari","Hatay","Iğdır","Isparta","İstanbul",
+  "İzmir","Kahramanmaraş","Karabük","Karaman","Kars","Kastamonu","Kayseri","Kırıkkale","Kırklareli","Kırşehir",
+  "Kilis","Kocaeli","Konya","Kütahya","Malatya","Manisa","Mardin","Mersin","Muğla","Muş",
+  "Nevşehir","Niğde","Ordu","Osmaniye","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas",
+  "Şanlıurfa","Şırnak","Tekirdağ","Tokat","Trabzon","Tunceli","Uşak","Van","Yalova","Yozgat","Zonguldak"
+];
+
+const MONTHS_TR = [
+  "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+  "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+];
+
+let appState = {
+  userName: "",
+  activeHomeId: null,
+  homes: []
+};
+
+let currentChartMode = 'm3';
+let activeModalInvoiceId = null;
+
+window.addEventListener('DOMContentLoaded', () => {
+  populateCitySelects();
+  loadState();
+
+  const now = new Date();
+  document.getElementById('currentMonthLabel').textContent = `${MONTHS_TR[now.getMonth()]} ${now.getFullYear()}`;
+  document.getElementById('invDate').value = todayISO();
+
+  if (!appState.userName || appState.homes.length === 0) {
+    document.getElementById('onboardingScreen').classList.add('open');
+  } else {
+    renderAll();
+  }
+});
+
+function populateCitySelects() {
+  ['obCity', 'editHomeCity', 'newHomeCity'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = CITIES_81.map(c =>
+      `<option value="${c}" ${c === 'Ankara' ? 'selected' : ''}>${c}</option>`
+    ).join('');
+  });
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('gaztakip_dark_v2') || localStorage.getItem('gaztakip_corp_v1');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      appState = Object.assign(appState, parsed);
+      appState.homes.forEach(h => {
+        if (!h.limits) h.limits = { t1: 180, t2: 0 };
+        if (!h.rates) h.rates = { t1: 0, t2: 0, t3: 0 };
+        if (!h.meter) h.meter = { startIdx: 0, startDate: todayISO(), endIdx: "", endDate: todayISO() };
+        if (!Array.isArray(h.invoices)) h.invoices = [];
+      });
+    }
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+}
+
+function getActiveHome() {
+  return appState.homes.find(h => h.id === appState.activeHomeId) || appState.homes[0] || null;
+}
+
+// --- İLK KURULUM ---
+function completeOnboarding() {
+  const userName = document.getElementById('obUserName').value.trim();
+  const homeName = document.getElementById('obHomeName').value.trim() || "Evim";
+  const city = document.getElementById('obCity').value;
+  const providerName = document.getElementById('obProviderName').value.trim();
+
+  const limit1 = parseFloat(document.getElementById('obLimit1').value);
+  const limit2Raw = document.getElementById('obLimit2').value;
+  const limit2 = limit2Raw === "" ? 0 : (parseFloat(limit2Raw) || 0);
+  const rate1 = parseFloat(document.getElementById('obRate1').value) || 0;
+  const rate2 = parseFloat(document.getElementById('obRate2').value) || 0;
+
+  if (!userName) {
+    showToast("Lütfen kullanıcı adınızı girin.");
+    return;
+  }
+
+  const homeId = 'home_' + Date.now();
+  appState.userName = userName;
+  appState.activeHomeId = homeId;
+  appState.homes = [{
+    id: homeId,
+    name: homeName,
+    city,
+    providerName,
+    limits: { t1: isNaN(limit1) ? 0 : limit1, t2: limit2 },
+    rates: { t1: rate1, t2: rate2, t3: 0 },
+    meter: { startIdx: 0, startDate: todayISO(), endIdx: "", endDate: todayISO() },
+    invoices: []
+  }];
+
+  saveState();
+  document.getElementById('onboardingScreen').classList.remove('open');
+  renderAll();
+  showToast("Kurulum tamamlandı.");
+}
+
+// --- KADEMELİ HESAPLAMA (1. KADEME AŞILDIĞINDA TÜM TÜKETİM 2. KADEME FİYATINDAN) ---
+function calculateTieredCost(usedM3, home) {
+  const m3 = Math.max(0, Number(usedM3) || 0);
+  const t1Limit = Math.max(0, Number(home.limits?.t1) || 0);
+  const t2Limit = Math.max(0, Number(home.limits?.t2) || 0);
+
+  const r1 = Number(home.rates?.t1) || 0;
+  const r2 = Number(home.rates?.t2) || 0;
+  const r3 = Number(home.rates?.t3) || 0;
+
+  const hasT2UpperCap = t2Limit > t1Limit;
+  const hasTier3 = hasT2UpperCap && r3 > 0;
+
+  let m3_t1 = 0;
+  let m3_t2 = 0;
+  let m3_t3 = 0;
+  let cost_t1 = 0;
+  let cost_t2 = 0;
+  let cost_t3 = 0;
+  let activeTier = 1;
+
+  if (t1Limit === 0) {
+    activeTier = 2;
+    if (hasTier3 && m3 > t2Limit) {
+      activeTier = 3;
+      m3_t3 = m3;
+      cost_t3 = m3 * r3;
+    } else {
+      m3_t2 = m3;
+      cost_t2 = m3 * r2;
+    }
+  } else if (m3 <= t1Limit) {
+    activeTier = 1;
+    m3_t1 = m3;
+    cost_t1 = m3 * r1;
+  } else if (!hasTier3 || m3 <= t2Limit) {
+    activeTier = 2;
+    m3_t2 = m3;
+    cost_t2 = m3 * r2;
+  } else {
+    activeTier = 3;
+    m3_t3 = m3;
+    cost_t3 = m3 * r3;
+  }
+
+  const totalCost = cost_t1 + cost_t2 + cost_t3;
+
+  const slices = [
+    { tier: 1, label: `1. Kademe (≤ ${t1Limit} m³ tümü)`, m3: m3_t1, rate: r1, cost: cost_t1 },
+    {
+      tier: 2,
+      label: hasT2UpperCap ? `2. Kademe (${t1Limit} m³ üzeri, ≤ ${t2Limit} m³ tümü)` : `2. Kademe (${t1Limit} m³ üzeri tümü)`,
+      m3: m3_t2,
+      rate: r2,
+      cost: cost_t2
+    }
+  ];
+
+  if (hasTier3 || (hasT2UpperCap && m3 > t2Limit && r3 > 0)) {
+    slices.push({
+      tier: 3,
+      label: `3. Kademe (${t2Limit} m³ üzeri tümü)`,
+      m3: m3_t3,
+      rate: r3,
+      cost: cost_t3
+    });
+  }
+
+  const barScale = Math.max(
+    hasT2UpperCap ? t2Limit : (t1Limit > 0 ? t1Limit * 1.5 : 100),
+    usedM3,
+    1
+  );
+
+  return {
+    usedM3: m3,
+    t1Limit,
+    t2Limit,
+    barScale,
+    activeTier,
+    slices,
+    totalCost
+  };
+}
+
+// --- SON FATURADAN OTOMATİK ÇEKME ---
+function getLatestInvoice(home) {
+  if (!home || !home.invoices || home.invoices.length === 0) return null;
+  const sorted = [...home.invoices].sort((a, b) => new Date(b.date) - new Date(a.date));
+  return sorted[0];
+}
+
+function syncMeterFromLastInvoice(silent = false) {
+  const home = getActiveHome();
+  if (!home) return;
+  const lastInv = getLatestInvoice(home);
+  if (!lastInv) {
+    if (!silent) showToast("Kayıtlı fatura bulunamadı.");
+    return;
+  }
+
+  if (lastInv.endIdx !== "" && lastInv.endIdx !== null && !isNaN(Number(lastInv.endIdx))) {
+    home.meter.startIdx = Number(lastInv.endIdx);
+  }
+  if (lastInv.date) {
+    home.meter.startDate = lastInv.date;
+  }
+  saveState();
+  renderMeterTab();
+  if (!silent) showToast("İlk endeks ve tarih son faturadan çekildi.");
+}
+
+// --- RENDER ---
+function renderAll() {
+  const home = getActiveHome();
+  if (!home) return;
+
+  const switcher = document.getElementById('activeHomeSelect');
+  switcher.innerHTML = appState.homes.map(h =>
+    `<option value="${h.id}" ${h.id === home.id ? 'selected' : ''}>${escapeHtml(h.name)}</option>`
+  ).join('');
+  document.getElementById('headerCityBadge').textContent = home.city;
+
+  renderMeterTab();
+  renderTiersTab();
+  renderInvoicesTab();
+  renderProfileTab();
+}
+
+function renderMeterTab() {
+  const home = getActiveHome();
+  if (!home) return;
+
+  document.getElementById('heroHomeTitle').textContent = `${home.name}${home.providerName ? ' • ' + home.providerName : ''}`;
+
+  const lastInv = getLatestInvoice(home);
+  if (lastInv) {
+    if (lastInv.endIdx !== "" && lastInv.endIdx !== null && !isNaN(Number(lastInv.endIdx))) {
+      home.meter.startIdx = Number(lastInv.endIdx);
+    }
+    if (lastInv.date) {
+      home.meter.startDate = lastInv.date;
+    }
+    document.getElementById('meterAutoSourceTag').textContent = `Son Fatura: ${formatDateTR(lastInv.date)}`;
+  } else {
+    document.getElementById('meterAutoSourceTag').textContent = "Manuel İlk Okuma";
+  }
+
+  document.getElementById('meterStartIdx').value = home.meter.startIdx ?? 0;
+  document.getElementById('meterStartDate').value = home.meter.startDate || todayISO();
+  document.getElementById('meterEndIdx').value = home.meter.endIdx ?? "";
+  document.getElementById('meterEndDate').value = home.meter.endDate || todayISO();
+
+  const simBase = lastInv && !isNaN(Number(lastInv.endIdx)) ? Number(lastInv.endIdx) : (Number(home.meter.startIdx) || 0);
+  document.getElementById('simBaseIdxLabel').textContent = formatNum(simBase, 2);
+  document.getElementById('simStartIdx').value = simBase;
+
+  recalcMeter();
+  calcSimulation();
+}
+
+function recalcMeter() {
+  const home = getActiveHome();
+  if (!home) return;
+
+  const startIdx = parseFloat(document.getElementById('meterStartIdx').value) || 0;
+  const endRaw = document.getElementById('meterEndIdx').value;
+  const endIdx = endRaw === "" ? startIdx : (parseFloat(endRaw) || 0);
+  const startDateStr = document.getElementById('meterStartDate').value;
+  const endDateStr = document.getElementById('meterEndDate').value;
+
+  const usedM3 = Math.max(0, endIdx - startIdx);
+  const calc = calculateTieredCost(usedM3, home);
+
+  let days = 1;
+  if (startDateStr && endDateStr) {
+    const diff = Math.round((new Date(endDateStr) - new Date(startDateStr)) / (1000 * 60 * 60 * 24));
+    days = diff > 0 ? diff : 1;
+  }
+
+  const dailyAvg = usedM3 / days;
+  const forecast30M3 = dailyAvg * 30;
+  const forecastCalc = calculateTieredCost(forecast30M3, home);
+
+  document.getElementById('sumUsedM3').textContent = `${formatNum(usedM3, 2)} m³`;
+  document.getElementById('sumDaysInfo').textContent = `${days} günlük dönem`;
+  document.getElementById('sumEstCost').textContent = formatCurrency(calc.totalCost);
+  const avgUnit = usedM3 > 0 ? (calc.totalCost / usedM3) : (home.rates?.t1 || 0);
+  document.getElementById('sumAvgUnit').textContent = `Efektif: ${formatNum(avgUnit, 2)} ₺/m³`;
+
+  const badge = document.getElementById('activeTierBadge');
+  badge.className = `badge badge-t${calc.activeTier}`;
+  badge.textContent = `${calc.activeTier}. Kademe Aktif`;
+
+  const s1 = calc.slices[0] ? calc.slices[0].m3 : 0;
+  const s2 = calc.slices[1] ? calc.slices[1].m3 : 0;
+  const s3 = calc.slices[2] ? calc.slices[2].m3 : 0;
+
+  const activeBarPct = Math.min(100, (usedM3 / calc.barScale) * 100);
+  document.getElementById('barT1').style.width = calc.activeTier === 1 ? `${activeBarPct}%` : '0%';
+  document.getElementById('barT2').style.width = calc.activeTier === 2 ? `${activeBarPct}%` : '0%';
+  document.getElementById('barT3').style.width = calc.activeTier === 3 ? `${activeBarPct}%` : '0%';
+
+  const pctT1 = calc.t1Limit > 0 ? Math.round((usedM3 / calc.t1Limit) * 100) : 100;
+  document.getElementById('limitProgressLabel').textContent = `1. Kademe Limiti: ${formatNum(usedM3, 1)} / ${calc.t1Limit} m³`;
+  document.getElementById('limitPercentLabel').textContent = `%${pctT1}`;
+
+  document.getElementById('tierBreakdownBody').innerHTML = calc.slices.map(s => `
+    <tr>
+      <td><strong>${s.label}</strong></td>
+      <td class="num">${formatNum(s.m3, 2)} m³</td>
+      <td class="num">${formatNum(s.rate, 4)} ₺</td>
+      <td class="num"><strong style="color:#f8fafc;">${formatCurrency(s.cost)}</strong></td>
+    </tr>
+  `).join('');
+
+  document.getElementById('sumDailyAvg').textContent = `${formatNum(dailyAvg, 2)} m³/gün`;
+  const remT1 = Math.max(0, calc.t1Limit - usedM3);
+  document.getElementById('sumRemainingT1').textContent = calc.t1Limit > 0
+    ? (remT1 > 0 ? `1. Kademeye kalan: ${formatNum(remT1, 1)} m³` : `1. Kademe ${formatNum(usedM3 - calc.t1Limit, 1)} m³ aşıldı`)
+    : "1. Kademe limiti 0 m³";
+
+  document.getElementById('sumMonthForecast').textContent = `${formatNum(forecast30M3, 1)} m³`;
+  document.getElementById('sumMonthForecastCost').textContent = `Tahmini: ${formatCurrency(forecastCalc.totalCost)}`;
+}
+
+function saveMeterReading() {
+  const home = getActiveHome();
+  if (!home) return;
+
+  const startIdx = parseFloat(document.getElementById('meterStartIdx').value) || 0;
+  const endRaw = document.getElementById('meterEndIdx').value;
+  const endIdx = endRaw === "" ? "" : (parseFloat(endRaw) || 0);
+
+  if (endRaw !== "" && endIdx < startIdx) {
+    showToast("Son endeks ilk endeksten küçük olamaz!");
+    return;
+  }
+
+  home.meter = {
+    startIdx,
+    startDate: document.getElementById('meterStartDate').value,
+    endIdx,
+    endDate: document.getElementById('meterEndDate').value
+  };
+  saveState();
+  recalcMeter();
+  showToast("Sayaç okuması kaydedildi.");
+}
+
+function calcSimulation() {
+  const home = getActiveHome();
+  if (!home) return;
+  const start = parseFloat(document.getElementById('simStartIdx').value) || 0;
+  const testRaw = document.getElementById('simTestIdx').value;
+  const test = testRaw === "" ? start : (parseFloat(testRaw) || 0);
+  const diff = Math.max(0, test - start);
+
+  const calc = calculateTieredCost(diff, home);
+  document.getElementById('simUsedM3').textContent = `${formatNum(diff, 2)} m³`;
+  document.getElementById('simTierText').textContent = `(${calc.activeTier}. Kademe)`;
+  document.getElementById('simTotalCost').textContent = formatCurrency(calc.totalCost);
+}
+
+// --- SEKME 2: KADEME LİMİTLERİ & FİYATLARI ---
+function renderTiersTab() {
+  const home = getActiveHome();
+  if (!home) return;
+
+  document.getElementById('tierEditHomeName').textContent = home.name;
+  document.getElementById('cfgLimit1').value = home.limits?.t1 ?? "";
+  document.getElementById('cfgRate1').value = home.rates?.t1 ?? "";
+  document.getElementById('cfgLimit2').value = home.limits?.t2 > 0 ? home.limits.t2 : "";
+  document.getElementById('cfgRate2').value = home.rates?.t2 ?? "";
+  document.getElementById('cfgRate3').value = home.rates?.t3 > 0 ? home.rates.t3 : "";
+  updateT2Label();
+}
+
+function updateT2Label() {
+  const l1 = parseFloat(document.getElementById('cfgLimit1').value) || 0;
+  const l2 = parseFloat(document.getElementById('cfgLimit2').value) || 0;
+  document.getElementById('cfgT2RangeLabel').textContent = l2 > l1 ? `${l1} m³ - ${l2} m³` : `${l1} m³ üzeri`;
+}
+
+function saveCustomTiers() {
+  const home = getActiveHome();
+  if (!home) return;
+
+  const l1 = parseFloat(document.getElementById('cfgLimit1').value);
+  const r1 = parseFloat(document.getElementById('cfgRate1').value);
+  const l2Raw = document.getElementById('cfgLimit2').value;
+  const l2 = l2Raw === "" ? 0 : (parseFloat(l2Raw) || 0);
+  const r2 = parseFloat(document.getElementById('cfgRate2').value);
+  const r3 = parseFloat(document.getElementById('cfgRate3').value) || 0;
+
+  if (isNaN(l1) || l1 < 0 || isNaN(r1) || r1 < 0 || isNaN(r2) || r2 < 0) {
+    showToast("Lütfen 1. kademe limitini ve 1.-2. kademe fiyatlarını geçerli girin.");
+    return;
+  }
+
+  if (l2 > 0 && l2 <= l1) {
+    showToast("2. kademe limiti 1. kademe limitinden büyük olmalıdır.");
+    return;
+  }
+
+  home.limits = { t1: l1, t2: l2 };
+  home.rates = { t1: r1, t2: r2, t3: r3 };
+
+  saveState();
+  renderAll();
+  showToast("Kademe limitleri ve fiyatları kaydedildi.");
+}
+
+// --- SEKME 3: FATURALAR ---
+function calcInvDiff() {
+  const s = parseFloat(document.getElementById('invStartIdx').value);
+  const e = parseFloat(document.getElementById('invEndIdx').value);
+  if (!isNaN(s) && !isNaN(e) && e >= s) {
+    const diff = +(e - s).toFixed(3);
+    document.getElementById('invConsumption').value = diff;
+    onInvConsumptionInput();
+  }
+}
+
+function onInvConsumptionInput() {
+  const home = getActiveHome();
+  if (!home) return;
+  const m3 = parseFloat(document.getElementById('invConsumption').value);
+  if (!isNaN(m3) && m3 >= 0) {
+    const calc = calculateTieredCost(m3, home);
+    document.getElementById('invBaseAmount').value = calc.totalCost.toFixed(2);
+  }
+}
+
+function addInvoice() {
+  const home = getActiveHome();
+  if (!home) return;
+
+  const date = document.getElementById('invDate').value;
+  const startIdxRaw = document.getElementById('invStartIdx').value;
+  const endIdxRaw = document.getElementById('invEndIdx').value;
+  const consumption = parseFloat(document.getElementById('invConsumption').value);
+  const baseAmount = parseFloat(document.getElementById('invBaseAmount').value);
+  const totalAmount = parseFloat(document.getElementById('invTotalAmount').value);
+  const note = document.getElementById('invNote').value.trim();
+
+  if (!date || isNaN(consumption) || isNaN(baseAmount) || isNaN(totalAmount)) {
+    showToast("Lütfen kesim tarihi, tüketim, fatura tutarı ve toplam tutarı girin.");
+    return;
+  }
+
+  const newInv = {
+    id: 'inv_' + Date.now(),
+    date,
+    startIdx: startIdxRaw === "" ? "" : parseFloat(startIdxRaw),
+    endIdx: endIdxRaw === "" ? "" : parseFloat(endIdxRaw),
+    consumption,
+    baseAmount,
+    totalAmount,
+    note
+  };
+
+  home.invoices.push(newInv);
+
+  if (newInv.endIdx !== "" && !isNaN(newInv.endIdx)) {
+    home.meter.startIdx = newInv.endIdx;
+  }
+  home.meter.startDate = newInv.date;
+
+  saveState();
+
+  document.getElementById('invStartIdx').value = newInv.endIdx !== "" ? newInv.endIdx : "";
+  document.getElementById('invEndIdx').value = "";
+  document.getElementById('invConsumption').value = "";
+  document.getElementById('invBaseAmount').value = "";
+  document.getElementById('invTotalAmount').value = "";
+  document.getElementById('invNote').value = "";
+
+  renderAll();
+  showToast("Fatura kaydedildi ve sayaç başlangıcı güncellendi.");
+}
+
+function renderInvoicesTab() {
+  const home = getActiveHome();
+  if (!home) return;
+
+  const lastInv = getLatestInvoice(home);
+  if (lastInv && lastInv.endIdx !== "" && document.getElementById('invStartIdx').value === "") {
+    document.getElementById('invStartIdx').value = lastInv.endIdx;
+  }
+
+  const list = [...home.invoices].sort((a, b) => new Date(b.date) - new Date(a.date));
+  document.getElementById('invoiceCountBadge').textContent = `${list.length} Kayıt`;
+
+  const container = document.getElementById('invoiceListContainer');
+  if (list.length === 0) {
+    container.innerHTML = `<div style="text-align:center;padding:24px 12px;color:var(--muted);font-size:0.84rem;">Henüz kayıtlı fatura bulunmuyor.</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(inv => `
+    <div class="inv-row" onclick="openInvoiceModal('${inv.id}')">
+      <span class="inv-month-year">${formatMonthYear(inv.date)}</span>
+      <span class="inv-arrow">Detay / Düzenle ›</span>
+    </div>
+  `).join('');
+}
+
+// --- FATURA DETAY & DÜZENLEME MODALI ---
+function openInvoiceModal(invId) {
+  const home = getActiveHome();
+  if (!home) return;
+  const inv = home.invoices.find(i => i.id === invId);
+  if (!inv) return;
+
+  activeModalInvoiceId = invId;
+  document.getElementById('modalInvTitle').textContent = `${formatMonthYear(inv.date)} Faturası`;
+
+  document.getElementById('detDate').textContent = formatDateTR(inv.date);
+  document.getElementById('detConsumption').textContent = `${formatNum(inv.consumption, 2)} m³`;
+  document.getElementById('detStartIdx').textContent = inv.startIdx !== "" && inv.startIdx !== null ? `${formatNum(inv.startIdx, 2)} m³` : "-";
+  document.getElementById('detEndIdx').textContent = inv.endIdx !== "" && inv.endIdx !== null ? `${formatNum(inv.endIdx, 2)} m³` : "-";
+  document.getElementById('detBaseAmount').textContent = formatCurrency(inv.baseAmount);
+  document.getElementById('detTotalAmount').textContent = formatCurrency(inv.totalAmount);
+
+  const diff = (Number(inv.totalAmount) || 0) - (Number(inv.baseAmount) || 0);
+  document.getElementById('detExtraDiff').textContent = formatCurrency(diff);
+  document.getElementById('detNote').textContent = inv.note ? `Not: ${inv.note}` : "Ek açıklama girilmemiş";
+
+  document.getElementById('editInvDate').value = inv.date;
+  document.getElementById('editInvStartIdx').value = inv.startIdx ?? "";
+  document.getElementById('editInvEndIdx').value = inv.endIdx ?? "";
+  document.getElementById('editInvConsumption').value = inv.consumption;
+  document.getElementById('editInvBaseAmount').value = inv.baseAmount;
+  document.getElementById('editInvTotalAmount').value = inv.totalAmount;
+  document.getElementById('editInvNote').value = inv.note || "";
+
+  document.getElementById('invDetailView').classList.remove('hidden');
+  document.getElementById('invEditView').classList.add('hidden');
+  document.getElementById('invoiceModal').classList.add('open');
+}
+
+function closeInvoiceModal() {
+  document.getElementById('invoiceModal').classList.remove('open');
+  activeModalInvoiceId = null;
+}
+
+function switchInvoiceToEdit() {
+  document.getElementById('invDetailView').classList.add('hidden');
+  document.getElementById('invEditView').classList.remove('hidden');
+}
+
+function cancelInvoiceEdit() {
+  document.getElementById('invEditView').classList.add('hidden');
+  document.getElementById('invDetailView').classList.remove('hidden');
+}
+
+function calcEditInvDiff() {
+  const s = parseFloat(document.getElementById('editInvStartIdx').value);
+  const e = parseFloat(document.getElementById('editInvEndIdx').value);
+  if (!isNaN(s) && !isNaN(e) && e >= s) {
+    document.getElementById('editInvConsumption').value = +(e - s).toFixed(3);
+  }
+}
+
+function saveEditedInvoice() {
+  const home = getActiveHome();
+  if (!home || !activeModalInvoiceId) return;
+  const inv = home.invoices.find(i => i.id === activeModalInvoiceId);
+  if (!inv) return;
+
+  const date = document.getElementById('editInvDate').value;
+  const startRaw = document.getElementById('editInvStartIdx').value;
+  const endRaw = document.getElementById('editInvEndIdx').value;
+  const consumption = parseFloat(document.getElementById('editInvConsumption').value);
+  const baseAmount = parseFloat(document.getElementById('editInvBaseAmount').value);
+  const totalAmount = parseFloat(document.getElementById('editInvTotalAmount').value);
+  const note = document.getElementById('editInvNote').value.trim();
+
+  if (!date || isNaN(consumption) || isNaN(baseAmount) || isNaN(totalAmount)) {
+    showToast("Lütfen zorunlu alanları eksiksiz doldurun.");
+    return;
+  }
+
+  inv.date = date;
+  inv.startIdx = startRaw === "" ? "" : parseFloat(startRaw);
+  inv.endIdx = endRaw === "" ? "" : parseFloat(endRaw);
+  inv.consumption = consumption;
+  inv.baseAmount = baseAmount;
+  inv.totalAmount = totalAmount;
+  inv.note = note;
+
+  saveState();
+  renderAll();
+  openInvoiceModal(inv.id);
+  showToast("Fatura güncellendi.");
+}
+
+function deleteModalInvoice() {
+  const home = getActiveHome();
+  if (!home || !activeModalInvoiceId) return;
+  if (!confirm("Bu faturayı silmek istediğinize emin misiniz?")) return;
+
+  home.invoices = home.invoices.filter(i => i.id !== activeModalInvoiceId);
+  saveState();
+  closeInvoiceModal();
+  renderAll();
+  showToast("Fatura silindi.");
+}
+
+// --- SEKME 4: PROFİL & ÇOKLU EV ---
+function renderProfileTab() {
+  const home = getActiveHome();
+  if (!home) return;
+
+  document.getElementById('profUserName').value = appState.userName;
+  document.getElementById('profHomeCityBadge').textContent = home.city;
+  document.getElementById('profHomeNameDisplay').textContent = home.name;
+  document.getElementById('profProviderDisplay').textContent = home.providerName || "Firma belirtilmedi";
+
+  const l1 = home.limits?.t1 ?? 0;
+  const l2 = home.limits?.t2 ?? 0;
+  document.getElementById('profLimitsDisplay').textContent = l2 > 0 ? `1.K: ${l1} m³ | 2.K: ${l2} m³` : `1.K Limiti: ${l1} m³`;
+  document.getElementById('profRatesDisplay').textContent = `1.K: ${home.rates.t1}₺ | 2.K: ${home.rates.t2}₺`;
+
+  const totalM3 = home.invoices.reduce((acc, i) => acc + (Number(i.consumption) || 0), 0);
+  const totalPaid = home.invoices.reduce((acc, i) => acc + (Number(i.totalAmount) || 0), 0);
+  document.getElementById('profTotalInvCount').textContent = home.invoices.length;
+  document.getElementById('profTotalM3').textContent = `${formatNum(totalM3, 1)} m³`;
+  document.getElementById('profTotalPaid').textContent = formatCurrency(totalPaid);
+
+  document.getElementById('editHomeName').value = home.name;
+  document.getElementById('editHomeCity').value = home.city;
+  document.getElementById('editHomeProvider').value = home.providerName || "";
+  document.getElementById('deleteHomeBtn').style.display = appState.homes.length > 1 ? 'inline-flex' : 'none';
+
+  document.getElementById('homeCountBadge').textContent = `${appState.homes.length} / 5`;
+  document.getElementById('addHomeBox').style.display = appState.homes.length >= 5 ? 'none' : 'block';
+
+  document.getElementById('homesListContainer').innerHTML = appState.homes.map(h => {
+    const isActive = h.id === home.id;
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 12px;border:1px solid ${isActive ? 'var(--primary)' : 'var(--border)'};background:${isActive ? 'rgba(14,165,233,0.12)' : 'var(--bg-soft)'};border-radius:12px;margin-bottom:8px;">
+        <div>
+          <strong style="font-size:0.9rem;">${escapeHtml(h.name)}</strong>
+          <div style="font-size:0.74rem;color:var(--muted);">${h.city} • ${h.invoices.length} fatura</div>
+        </div>
+        ${isActive
+          ? `<span class="badge badge-t1">Aktif Ev</span>`
+          : `<button class="btn btn-ghost btn-sm" onclick="switchHome('${h.id}')">Seç</button>`
+        }
+      </div>
+    `;
+  }).join('');
+
+  renderYearlyChart(home);
+}
+
+function setChartMode(mode) {
+  currentChartMode = mode;
+  document.getElementById('chartModeM3').classList.toggle('active', mode === 'm3');
+  document.getElementById('chartModeTl').classList.toggle('active', mode === 'tl');
+  const home = getActiveHome();
+  if (home) renderYearlyChart(home);
+}
+
+function renderYearlyChart(home) {
+  const container = document.getElementById('yearlyChartContainer');
+  if (!home.invoices || home.invoices.length === 0) {
+    container.innerHTML = `<div style="text-align:center;padding:22px 10px;color:var(--muted);font-size:0.8rem;background:var(--bg-soft);border-radius:12px;">Yıllık grafik için en az 1 fatura kaydı ekleyin.</div>`;
+    return;
+  }
+
+  const byYear = {};
+  home.invoices.forEach(inv => {
+    const year = inv.date ? inv.date.slice(0, 4) : 'Bilinmiyor';
+    if (!byYear[year]) byYear[year] = { m3: 0, tl: 0 };
+    byYear[year].m3 += Number(inv.consumption) || 0;
+    byYear[year].tl += Number(inv.totalAmount) || 0;
+  });
+
+  const years = Object.keys(byYear).sort();
+  const values = years.map(y => currentChartMode === 'm3' ? byYear[y].m3 : byYear[y].tl);
+  const maxVal = Math.max(...values, 1);
+
+  const svgWidth = Math.max(320, years.length * 88);
+  const svgHeight = 190;
+  const padTop = 28;
+  const padBottom = 34;
+  const chartH = svgHeight - padTop - padBottom;
+
+  const bars = years.map((year, idx) => {
+    const val = values[idx];
+    const barH = Math.max(6, (val / maxVal) * chartH);
+    const x = 24 + idx * 82;
+    const y = padTop + (chartH - barH);
+    const labelVal = currentChartMode === 'm3' ? `${Math.round(val)} m³` : `${Math.round(val).toLocaleString('tr-TR')} ₺`;
+
+    return `
+      <g>
+        <rect x="${x}" y="${y}" width="44" height="${barH}" rx="8" fill="${currentChartMode === 'm3' ? '#0ea5e9' : '#f59e0b'}"></rect>
+        <text x="${x + 22}" y="${y - 7}" text-anchor="middle" font-size="11" font-weight="700" fill="#f8fafc">${labelVal}</text>
+        <text x="${x + 22}" y="${svgHeight - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="#94a3b8">${year}</text>
+      </g>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    <svg width="100%" height="${svgHeight}" viewBox="0 0 ${svgWidth} ${svgHeight}" style="background:#0f172a;border-radius:12px;border:1px solid var(--border);">
+      <line x1="12" y1="${padTop + chartH}" x2="${svgWidth - 12}" y2="${padTop + chartH}" stroke="rgba(148,163,184,0.25)" stroke-width="1"/>
+      ${bars}
+    </svg>
+  `;
+}
+
+function updateUserName() {
+  const val = document.getElementById('profUserName').value.trim();
+  if (!val) {
+    showToast("Kullanıcı adı boş olamaz.");
+    return;
+  }
+  appState.userName = val;
+  saveState();
+  showToast("Kullanıcı adı güncellendi.");
+}
+
+function saveActiveHomeInfo() {
+  const home = getActiveHome();
+  if (!home) return;
+  const name = document.getElementById('editHomeName').value.trim();
+  if (!name) {
+    showToast("Ev adı boş olamaz.");
+    return;
+  }
+  home.name = name;
+  home.city = document.getElementById('editHomeCity').value;
+  home.providerName = document.getElementById('editHomeProvider').value.trim();
+  saveState();
+  renderAll();
+  showToast("Ev bilgileri kaydedildi.");
+}
+
+function addNewHome() {
+  if (appState.homes.length >= 5) {
+    showToast("En fazla 5 ev ekleyebilirsiniz.");
+    return;
+  }
+  const name = document.getElementById('newHomeName').value.trim();
+  const city = document.getElementById('newHomeCity').value;
+  if (!name) {
+    showToast("Lütfen yeni ev adını girin.");
+    return;
+  }
+
+  const currentHome = getActiveHome();
+  const newId = 'home_' + Date.now();
+  appState.homes.push({
+    id: newId,
+    name,
+    city,
+    providerName: currentHome ? currentHome.providerName : "",
+    limits: currentHome ? { ...currentHome.limits } : { t1: 180, t2: 0 },
+    rates: currentHome ? { ...currentHome.rates } : { t1: 0, t2: 0, t3: 0 },
+    meter: { startIdx: 0, startDate: todayISO(), endIdx: "", endDate: todayISO() },
+    invoices: []
+  });
+  appState.activeHomeId = newId;
+  document.getElementById('newHomeName').value = "";
+  saveState();
+  renderAll();
+  showToast(`${name} eklendi ve aktif ev seçildi.`);
+}
+
+function switchHome(homeId) {
+  appState.activeHomeId = homeId;
+  saveState();
+  renderAll();
+}
+
+function deleteActiveHome() {
+  if (appState.homes.length <= 1) {
+    showToast("En az bir ev kayıtlı kalmalıdır.");
+    return;
+  }
+  const home = getActiveHome();
+  if (!confirm(`"${home.name}" evini silmek istediğinize emin misiniz?`)) return;
+
+  appState.homes = appState.homes.filter(h => h.id !== home.id);
+  appState.activeHomeId = appState.homes[0].id;
+  saveState();
+  renderAll();
+  showToast("Ev silindi.");
+}
+
+function exportBackup() {
+  const dataStr = JSON.stringify(appState, null, 2);
+  const blob = new Blob([dataStr], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `GAZTAKIP_Yedek_${todayISO()}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("JSON yedeği indirildi.");
+}
+
+function importBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const imported = JSON.parse(e.target.result);
+      if (!imported || !Array.isArray(imported.homes) || imported.homes.length === 0) {
+        throw new Error("Geçersiz dosya");
+      }
+      appState = imported;
+      saveState();
+      renderAll();
+      showToast("Yedek geri yüklendi.");
+    } catch (err) {
+      showToast("Yedek dosyası okunamadı!");
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
+}
+
+function resetAllData() {
+  if (!confirm("Tüm veriler kalıcı olarak silinecek. Onaylıyor musunuz?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem('gaztakip_dark_v2');
+  localStorage.removeItem('gaztakip_corp_v1');
+  location.reload();
+}
+
+function switchTab(tab) {
+  ['meter', 'tiers', 'invoices', 'profile'].forEach(t => {
+    document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+    document.getElementById(`nav-${t}`).classList.toggle('active', t === tab);
+  });
+  if (tab === 'profile') renderProfileTab();
+  if (tab === 'invoices') renderInvoicesTab();
+  if (tab === 'meter') renderMeterTab();
+  if (tab === 'tiers') renderTiersTab();
+}
+
+function todayISO() {
+  const d = new Date();
+  const offset = d.getTimezoneOffset() * 60000;
+  return new Date(d.getTime() - offset).toISOString().slice(0, 10);
+}
+
+function formatMonthYear(isoDate) {
+  if (!isoDate) return "-";
+  const parts = isoDate.split('-');
+  if (parts.length < 2) return isoDate;
+  const y = parts[0];
+  const mIdx = parseInt(parts[1], 10) - 1;
+  return `${MONTHS_TR[mIdx] || parts[1]} ${y}`;
+}
+
+function formatDateTR(isoDate) {
+  if (!isoDate) return "-";
+  const [y, m, d] = isoDate.split('-');
+  return `${d}.${m}.${y}`;
+}
+
+function formatNum(num, dec = 2) {
+  return (Number(num) || 0).toLocaleString('tr-TR', {
+    minimumFractionDigits: dec,
+    maximumFractionDigits: dec
+  });
+}
+
+function formatCurrency(num) {
+  return (Number(num) || 0).toLocaleString('tr-TR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }) + " ₺";
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, s => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[s]));
+}
+
+let toastTimer;
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+
+
+</script>
+</body>
+</html>
