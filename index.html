@@ -1,435 +1,342 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b1120">
-<title>GAZTAKİP | Doğalgaz Sayaç & Kademe Takip</title>
-<style>
-  :root {
-    --bg: #0b1120;
-    --bg-soft: #111827;
-    --surface: #162033;
-    --surface-2: #1e293b;
-    --border: rgba(148, 163, 184, 0.16);
-    --border-strong: rgba(56, 189, 248, 0.35);
-    --text: #f8fafc;
-    --text-soft: #cbd5e1;
-    --muted: #94a3b8;
-    --primary: #0ea5e9;
-    --primary-glow: rgba(14, 165, 233, 0.22);
-    --accent: #f59e0b;
-    --accent-soft: rgba(245, 158, 11, 0.15);
-    --emerald: #10b981;
-    --emerald-soft: rgba(16, 185, 129, 0.16);
-    --rose: #f43f5e;
-    --rose-soft: rgba(244, 63, 94, 0.16);
-    --radius: 16px;
-    --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAZTAKİP</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-2: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #0284c7;
+      --border: #334155;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+    .app { max-width: 680px; margin: 0 auto; display: grid; gap: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    h1, h2, h3 { margin: 0 0 10px; }
+    h1 { font-size: 1.35rem; }
+    h2 { font-size: 1.05rem; color: var(--accent); }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .profiles { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .profile-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .profile-btn.active { background: var(--accent-2); border-color: var(--accent); color: #fff; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    input, button {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    button.primary {
+      background: var(--accent-2);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: var(--card-2);
+      cursor: pointer;
+    }
+    .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .stat { background: var(--card-2); padding: 10px; border-radius: 12px; }
+    .stat small { display: block; color: var(--muted); font-size: 0.78rem; }
+    .stat strong { font-size: 1.05rem; }
+    .actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); }
+    .note { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="card">
+      <h1>GAZTAKİP</h1>
+      <div class="profiles" id="profilesBar"></div>
+      <div class="row">
+        <div>
+          <label for="profileName">Mesken Adı</label>
+          <input id="profileName" type="text" />
+        </div>
+        <div>
+          <label for="tierLimit">1. Kademe Limiti (m³)</label>
+          <input id="tierLimit" type="number" step="0.1" value="150" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <div>
+          <label for="tier1Price">1. Kademe Birim Fiyat (₺)</label>
+          <input id="tier1Price" type="number" step="0.01" value="8.50" />
+        </div>
+        <div>
+          <label for="tier2Price">2. Kademe Birim Fiyat (₺)</label>
+          <input id="tier2Price" type="number" step="0.01" value="12.00" />
+        </div>
+      </div>
+    </div>
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    <div class="card">
+      <h2>Yeni Sayaç / Fatura Kaydı</h2>
+      <div class="row">
+        <div>
+          <label for="prevIndex">İlk Endeks (m³)</label>
+          <input id="prevIndex" type="number" step="0.01" />
+        </div>
+        <div>
+          <label for="currIndex">Son Endeks (m³)</label>
+          <input id="currIndex" type="number" step="0.01" />
+        </div>
+        <div>
+          <label for="cutoffDate">Kesim Tarihi</label>
+          <input id="cutoffDate" type="date" />
+        </div>
+      </div>
 
-  body {
-    margin: 0;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: radial-gradient(circle at top right, #13233f 0%, var(--bg) 52%);
-    color: var(--text);
-    padding-bottom: 92px;
-    line-height: 1.45;
-  }
+      <div class="summary">
+        <div class="stat"><small>Ara Toplam (KDV Hariç)</small><strong id="netOut">0.00 ₺</strong></div>
+        <div class="stat"><small>KDV (%20)</small><strong id="kdvOut">0.00 ₺</strong></div>
+        <div class="stat"><small>Genel Toplam</small><strong id="totalOut">0.00 ₺</strong></div>
+      </div>
 
-  header {
-    background: rgba(11, 17, 32, 0.85);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--border);
-    padding: 14px 16px;
-    position: sticky;
-    top: 0;
-    z-index: 50;
-  }
+      <div class="actions">
+        <button class="primary" id="saveBtn" type="button">Kaydet</button>
+        <button class="secondary" id="exportBtn" type="button">JSON Yedek İndir</button>
+      </div>
+      <div class="actions">
+        <label class="secondary" style="text-align:center; cursor:pointer; padding:10px;">
+          JSON Yedek Yükle
+          <input id="importFile" type="file" accept="application/json" style="display:none;" />
+        </label>
+        <button class="secondary" id="clearProfileBtn" type="button">Profil Kayıtlarını Sil</button>
+      </div>
+      <p class="note" id="consumptionInfo">Tüketim: 0.00 m³</p>
+    </div>
 
-  .header-row {
-    max-width: 640px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-  }
+    <div class="card">
+      <h2>Kayıt Geçmişi</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tarih</th>
+            <th>Tüketim</th>
+            <th>KDV Hariç</th>
+            <th>%20 KDV</th>
+            <th>Toplam</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </div>
 
-  .brand-wrap {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  <script>
+    const STORAGE_KEY = "gaztakip_v4_state_v1";
+    const DEFAULT_STATE = {
+      activeProfile: 0,
+      profiles: Array.from({ length: 5 }, (_, i) => ({
+        name: `Ev ${i + 1}`,
+        tierLimit: 150,
+        tier1Price: 8.5,
+        tier2Price: 12.0,
+        lastIndex: 0,
+        lastCutoffDate: new Date().toISOString().slice(0, 10),
+        records: []
+      }))
+    };
 
-  .brand-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    background: linear-gradient(135deg, #0284c7, #38bdf8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.4);
-  }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.profiles) || parsed.profiles.length !== 5) {
+          return structuredClone(DEFAULT_STATE);
+        }
+        return parsed;
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
 
-  .brand-title {
-    font-weight: 800;
-    font-size: 1.12rem;
-    letter-spacing: 0.5px;
-    display: block;
-    line-height: 1.1;
-  }
+    let state = loadState();
+    const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const currentProfile = () => state.profiles[state.activeProfile];
 
-  .brand-sub {
-    font-size: 0.7rem;
-    color: var(--muted);
-    font-weight: 500;
-  }
+    function calcInvoice(m3, profile) {
+      const consumption = Math.max(0, Number(m3) || 0);
+      const limit = Number(profile.tierLimit) || 0;
+      const rate = consumption > limit ? Number(profile.tier2Price) : Number(profile.tier1Price);
+      const net = +(consumption * rate).toFixed(2);
+      const kdv = +(net * 0.20).toFixed(2);
+      const total = +(net + kdv).toFixed(2);
+      return { consumption, rate, net, kdv, total };
+    }
 
-  .home-pill {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    padding: 6px 10px;
-    border-radius: 12px;
-    max-width: 56%;
-  }
+    function render() {
+      const p = currentProfile();
+      const bar = document.getElementById("profilesBar");
+      bar.innerHTML = "";
+      state.profiles.forEach((prof, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "profile-btn" + (idx === state.activeProfile ? " active" : "");
+        btn.textContent = prof.name || `Ev ${idx + 1}`;
+        btn.onclick = () => {
+          state.activeProfile = idx;
+          saveState();
+          syncInputsFromProfile();
+          render();
+        };
+        bar.appendChild(btn);
+      });
 
-  .home-pill select {
-    background: transparent;
-    border: none;
-    color: var(--text);
-    font-weight: 700;
-    font-size: 0.84rem;
-    outline: none;
-    padding: 0;
-    width: 100%;
-  }
+      const prev = Number(document.getElementById("prevIndex").value) || 0;
+      const curr = Number(document.getElementById("currIndex").value) || 0;
+      const res = calcInvoice(curr - prev, p);
 
-  .home-pill select option {
-    background: var(--bg-soft);
-    color: var(--text);
-  }
+      document.getElementById("consumptionInfo").textContent =
+        `Tüketim: ${res.consumption.toFixed(2)} m³ | Uygulanan Kademe Birim Fiyat: ${res.rate.toFixed(2)} ₺`;
+      document.getElementById("netOut").textContent = `${res.net.toFixed(2)} ₺`;
+      document.getElementById("kdvOut").textContent = `${res.kdv.toFixed(2)} ₺`;
+      document.getElementById("totalOut").textContent = `${res.total.toFixed(2)} ₺`;
 
-  .city-tag {
-    font-size: 0.68rem;
-    background: var(--primary-glow);
-    color: #7dd3fc;
-    padding: 2px 7px;
-    border-radius: 6px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
+      const tbody = document.getElementById("historyBody");
+      tbody.innerHTML = p.records.slice().reverse().map((r) => `
+        <tr>
+          <td>${r.date}</td>
+          <td>${r.consumption.toFixed(2)} m³</td>
+          <td>${r.net.toFixed(2)} ₺</td>
+          <td>${r.kdv.toFixed(2)} ₺</td>
+          <td>${r.total.toFixed(2)} ₺</td>
+        </tr>
+      `).join("");
+    }
 
-  .container {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 14px;
-  }
+    function syncInputsFromProfile() {
+      const p = currentProfile();
+      document.getElementById("profileName").value = p.name;
+      document.getElementById("tierLimit").value = p.tierLimit;
+      document.getElementById("tier1Price").value = p.tier1Price;
+      document.getElementById("tier2Price").value = p.tier2Price;
+      document.getElementById("prevIndex").value = p.lastIndex;
+      document.getElementById("currIndex").value = p.lastIndex;
+      document.getElementById("cutoffDate").value = p.lastCutoffDate || new Date().toISOString().slice(0, 10);
+    }
 
-  .hero-card {
-    background: linear-gradient(145deg, #17253d 0%, #0f192b 100%);
-    border: 1px solid var(--border-strong);
-    border-radius: 20px;
-    padding: 18px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow);
-    position: relative;
-    overflow: hidden;
-  }
+    ["profileName", "tierLimit", "tier1Price", "tier2Price"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        const p = currentProfile();
+        p.name = document.getElementById("profileName").value || `Ev ${state.activeProfile + 1}`;
+        p.tierLimit = Number(document.getElementById("tierLimit").value) || 0;
+        p.tier1Price = Number(document.getElementById("tier1Price").value) || 0;
+        p.tier2Price = Number(document.getElementById("tier2Price").value) || 0;
+        saveState();
+        render();
+      });
+    });
 
-  .hero-card::after {
-    content: "";
-    position: absolute;
-    top: -40px;
-    right: -40px;
-    width: 130px;
-    height: 130px;
-    background: radial-gradient(circle, rgba(14,165,233,0.18) 0%, transparent 70%);
-    pointer-events: none;
-  }
+    ["prevIndex", "currIndex"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", render);
+    });
 
-  .hero-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-  }
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const p = currentProfile();
+      const prev = Number(document.getElementById("prevIndex").value) || 0;
+      const curr = Number(document.getElementById("currIndex").value) || 0;
+      const date = document.getElementById("cutoffDate").value || new Date().toISOString().slice(0, 10);
+      const res = calcInvoice(curr - prev, p);
 
-  .hero-metrics {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
+      p.records.push({ date, prev, curr, ...res });
+      p.lastIndex = curr;
+      p.lastCutoffDate = date;
+      saveState();
+      syncInputsFromProfile();
+      render();
+    });
 
-  .metric-tile {
-    background: rgba(15, 23, 42, 0.65);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px;
-  }
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `gaztakip-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
 
-  .metric-tile.accent-tile {
-    border-color: rgba(245, 158, 11, 0.35);
-    background: linear-gradient(145deg, rgba(245, 158, 11, 0.12), rgba(15, 23, 42, 0.7));
-  }
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (Array.isArray(parsed.profiles) && parsed.profiles.length === 5) {
+            state = parsed;
+            saveState();
+            syncInputsFromProfile();
+            render();
+          }
+        } catch {}
+      };
+      reader.readAsText(file);
+    });
 
-  .m-label {
-    font-size: 0.72rem;
-    color: var(--muted);
-    font-weight: 600;
-    display: block;
-    margin-bottom: 4px;
-  }
+    document.getElementById("clearProfileBtn").addEventListener("click", () => {
+      const p = currentProfile();
+      p.records = [];
+      saveState();
+      render();
+    });
 
-  .m-val {
-    font-size: 1.28rem;
-    font-weight: 800;
-    color: var(--text);
-    letter-spacing: -0.3px;
-  }
+    syncInputsFromProfile();
+    render();
 
-  .m-sub {
-    font-size: 0.71rem;
-    color: var(--text-soft);
-    margin-top: 3px;
-    display: block;
-  }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 14px;
-    box-shadow: var(--shadow);
-  }
-
-  .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-    gap: 8px;
-  }
-
-  .card-title {
-    font-size: 0.96rem;
-    font-weight: 700;
-    color: var(--text);
-    margin: 0;
-  }
-
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-
-  .form-group { margin-bottom: 11px; }
-
-  label {
-    display: block;
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: var(--text-soft);
-    margin-bottom: 5px;
-  }
-
-  input, select {
-    width: 100%;
-    padding: 11px 12px;
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    color: var(--text);
-    font-size: 0.92rem;
-    outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
-
-  input:focus, select:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px var(--primary-glow);
-  }
-
-  input::placeholder { color: #64748b; }
-
-  .btn {
-    width: 100%;
-    padding: 12px 14px;
-    border: none;
-    border-radius: 12px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    cursor: pointer;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
-    transition: transform 0.08s, filter 0.15s;
-  }
-
-  .btn:active { transform: scale(0.98); }
-  .btn-primary {
-    background: linear-gradient(135deg, #0284c7, #0ea5e9);
-    color: #fff;
-    box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
-  }
-  .btn-emerald { background: var(--emerald); color: #052e16; }
-  .btn-danger { background: var(--rose-soft); color: #fda4af; border: 1px solid rgba(244,63,94,0.35); }
-  .btn-ghost {
-    background: var(--surface-2);
-    color: var(--text-soft);
-    border: 1px solid var(--border);
-  }
-  .btn-sm { padding: 8px 12px; font-size: 0.78rem; width: auto; border-radius: 10px; }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 700;
-  }
-  .badge-t1 { background: var(--emerald-soft); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
-  .badge-t2 { background: var(--accent-soft); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
-  .badge-t3 { background: var(--rose-soft); color: #fb7185; border: 1px solid rgba(244,63,94,0.3); }
-  .badge-info { background: var(--primary-glow); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.28); }
-
-  .progress-track {
-    height: 10px;
-    background: var(--bg-soft);
-    border-radius: 999px;
-    overflow: hidden;
-    display: flex;
-    border: 1px solid var(--border);
-  }
-  .seg-1 { background: var(--emerald); height: 100%; transition: width 0.3s; }
-  .seg-2 { background: var(--accent); height: 100%; transition: width 0.3s; }
-  .seg-3 { background: var(--rose); height: 100%; transition: width 0.3s; }
-
-  .tier-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.8rem;
-    margin-top: 10px;
-  }
-  .tier-table th, .tier-table td {
-    padding: 8px 6px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-  }
-  .tier-table th {
-    color: var(--muted);
-    font-size: 0.71rem;
-    font-weight: 600;
-  }
-  .tier-table td.num, .tier-table th.num { text-align: right; }
-
-  .tier-editor-row {
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 12px;
-    margin-bottom: 10px;
-  }
-  .tier-editor-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-    font-size: 0.82rem;
-    font-weight: 700;
-  }
-
-  .inv-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 14px;
-    background: var(--bg-soft);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    margin-bottom: 9px;
-    cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
-  }
-  .inv-row:active {
-    background: var(--surface-2);
-    border-color: var(--primary);
-  }
-  .inv-month-year {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .inv-arrow {
-    font-size: 0.8rem;
-    color: #7dd3fc;
-    font-weight: 600;
-  }
-
-  .bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(15, 23, 42, 0.92);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-around;
-    padding: 8px 6px env(safe-area-inset-bottom, 10px) 6px;
-    z-index: 60;
-  }
-
-  .nav-btn {
-    flex: 1;
-    border: none;
-    background: none;
-    color: var(--muted);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 5px 4px;
-    cursor: pointer;
-    border-radius: 10px;
-  }
-
-  .nav-btn.active {
-    color: #38bdf8;
-    background: rgba(56, 189, 248, 0.1);
-  }
-
-  .nav-btn svg { width: 21px; height: 21px; }
-
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 6, 23, 0.75);
-    backdrop-filter: blur(4px);
-    display: none;
-    align-items: flex-end;
-    justify-content: center;
-    z-index: 100;
-  }
-  .modal-backdrop.open { display: flex; }
-
-  .modal-sheet {
-    background: var(--surface);
-    border-top: 1px solid var(--border-strong);
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
+id var(--border-strong);
     width: 100%;
     max-width: 640px;
     max-height: 92vh;
