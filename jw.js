@@ -3,8 +3,8 @@ const ASSETS = [
   "/gaztakip/",
   "/gaztakip/index.html",
   "/gaztakip/manifest.json",
-  "/gaztakip/icons/icon-192.png",
-  "/gaztakip/icons/icon-512.png"
+  "/gaztakip/icon-192.png",
+  "/gaztakip/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
