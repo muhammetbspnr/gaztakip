@@ -1,19 +1,21 @@
-const CACHE_NAME = "gaztakip-v5";
+const CACHE_NAME = "gaztakip-v7";
 const ASSETS = [
-  "/gaztakip/",
-  "/gaztakip/index.html",
-  "/gaztakip/manifest.json",
-  "/gaztakip/icon-192.png",
-  "/gaztakip/icon-512.png"
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      for (const url of ASSETS) {
+      for (const asset of ASSETS) {
         try {
-          const res = await fetch(url, { cache: "no-store" });
-          if (res.ok) await cache.put(url, res);
+          const response = await fetch(asset, { cache: "no-store" });
+          if (response.ok) {
+            await cache.put(asset, response);
+          }
         } catch (_) {}
       }
     })
@@ -24,9 +26,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      )
+      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
     )
   );
   self.clients.claim();
@@ -41,9 +41,9 @@ self.addEventListener("fetch", (event) => {
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
       return fetch(event.request).then((response) => {
-        if (response.ok && url.pathname.startsWith("/gaztakip/")) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        if (response.ok) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return response;
       });
